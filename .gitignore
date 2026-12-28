@@ -1,0 +1,6 @@
+.DS_Store
+doc-fetch-resources/
+diagrams/
+*.tmp.svg
+*.tmp.png
+*.tmp.jpg

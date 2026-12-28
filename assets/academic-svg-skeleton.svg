@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" width="920" height="320" font-family="Noto Sans SC, -apple-system, BlinkMacSystemFont, sans-serif">
+  <!--
+    Academic Whiteboard SVG Skeleton (lark-tech-storytelling-lite)
+    Palette (Pure White Canvas #FFFFFF, max 2-3 semantic colors + neutral ink):
+      Ink / Neutral : stroke #1E293B / #94A3B8 / #CBD5E1, fill #F8FAFC, text #1E293B / #475569
+      Academic Blue : stroke #2563EB, fill #EFF6FF, text #1D4ED8  (Primary path / Proposed)
+      Teal / Sage   : stroke #0F766E, fill #F0FDFA, text #115E59  (Validated / Positive / Gain)
+      Amber / Ochre : stroke #B45309, fill #FFFBEB, text #92400E  (Bubble / Bottleneck / Caution)
+      Brick Red     : stroke #B91C1C, fill #FEF2F2, text #991B1B  (Violation / Risk / Blocked)
+    Feishu Whiteboard Rules:
+      - Avoid <pattern>, <clipPath>, <mask>, complex <filter>, <foreignObject>, <script>, animations
+      - Use explicit <polygon> arrowheads instead of <marker>
+      - Reserve >= 20% horizontal padding for CJK (~1em) and Latin (~0.6em) labels
+  -->
+
+  <!-- Pure White Background -->
+  <rect x="0" y="0" width="920" height="320" fill="#FFFFFF"/>
+
+  <!-- Header: Conclusion Title + Minimal Legend -->
+  <text x="28" y="34" font-size="16" font-weight="600" fill="#0F172A">核心结论标题（用一句话说明本图对比或机制）</text>
+
+  <!-- Right-aligned Minimal Legend -->
+  <g transform="translate(596, 22)">
+    <line x1="0" y1="6" x2="22" y2="6" stroke="#1E293B" stroke-width="1.5"/>
+    <polygon points="22,6 16,3 16,9" fill="#1E293B"/>
+    <text x="28" y="10" font-size="12" fill="#475569">主数据流</text>
+
+    <line x1="94" y1="6" x2="116" y2="6" stroke="#64748B" stroke-width="1.25" stroke-dasharray="4 3"/>
+    <polygon points="116,6 110,3 110,9" fill="#64748B"/>
+    <text x="122" y="10" font-size="12" fill="#475569">控制流 / 规划中</text>
+
+    <rect x="228" y="0" width="12" height="12" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.25"/>
+    <text x="246" y="10" font-size="12" fill="#475569">核心改进</text>
+  </g>
+
+  <!-- Thin Rule under Header -->
+  <line x1="28" y1="48" x2="892" y2="48" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Panel (a): Baseline / Before -->
+  <g>
+    <rect x="28" y="64" width="414" height="224" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="44" y="88" font-size="13" font-weight="600" fill="#334155">(a) 基线方案：串联等待</text>
+
+    <!-- Node A1 -->
+    <rect x="48" y="132" width="104" height="52" rx="5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.25"/>
+    <text x="100" y="154" text-anchor="middle" font-size="13" font-weight="600" fill="#1E293B">输入请求</text>
+    <text x="100" y="172" text-anchor="middle" font-size="11" fill="#64748B">Request In</text>
+
+    <!-- Connector A1 -> A2 -->
+    <line x1="152" y1="158" x2="184" y2="158" stroke="#1E293B" stroke-width="1.4"/>
+    <polygon points="184,158 177,154.5 177,161.5" fill="#1E293B"/>
+
+    <!-- Node A2 (Bottleneck) -->
+    <rect x="184" y="132" width="112" height="52" rx="5" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text x="240" y="154" text-anchor="middle" font-size="13" font-weight="600" fill="#92400E">同步阻塞</text>
+    <text x="240" y="172" text-anchor="middle" font-size="11" fill="#B45309">瓶颈耗时高</text>
+
+    <!-- Connector A2 -> A3 -->
+    <line x1="296" y1="158" x2="328" y2="158" stroke="#1E293B" stroke-width="1.4"/>
+    <polygon points="328,158 321,154.5 321,161.5" fill="#1E293B"/>
+
+    <!-- Node A3 -->
+    <rect x="328" y="132" width="96" height="52" rx="5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.25"/>
+    <text x="376" y="154" text-anchor="middle" font-size="13" font-weight="600" fill="#1E293B">输出结果</text>
+    <text x="376" y="172" text-anchor="middle" font-size="11" fill="#64748B">Response</text>
+
+    <!-- Panel (a) Quantitative Footnote -->
+    <text x="235" y="256" text-anchor="middle" font-size="12" fill="#64748B">端到端延迟：110 ms（空闲等待占比 38%）</text>
+  </g>
+
+  <!-- Panel (b): Proposed / After -->
+  <g>
+    <rect x="478" y="64" width="414" height="224" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+    <text x="494" y="88" font-size="13" font-weight="600" fill="#0F172A">(b) 优化方案：异步解耦</text>
+
+    <!-- Node B1 -->
+    <rect x="498" y="132" width="100" height="52" rx="5" fill="#FFFFFF" stroke="#475569" stroke-width="1.25"/>
+    <text x="548" y="154" text-anchor="middle" font-size="13" font-weight="600" fill="#1E293B">输入请求</text>
+    <text x="548" y="172" text-anchor="middle" font-size="11" fill="#64748B">Request In</text>
+
+    <!-- Connector B1 -> B2 -->
+    <line x1="598" y1="158" x2="628" y2="158" stroke="#1E293B" stroke-width="1.4"/>
+    <polygon points="628,158 621,154.5 621,161.5" fill="#1E293B"/>
+
+    <!-- Node B2 (Proposed Core) -->
+    <rect x="628" y="122" width="122" height="72" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="689" y="148" text-anchor="middle" font-size="13" font-weight="600" fill="#1D4ED8">分块调度器</text>
+    <text x="689" y="166" text-anchor="middle" font-size="11" fill="#2563EB">异步重叠执行</text>
+    <text x="689" y="182" text-anchor="middle" font-size="11" fill="#475569">无阻塞排队</text>
+
+    <!-- Connector B2 -> B3 -->
+    <line x1="750" y1="158" x2="780" y2="158" stroke="#0F766E" stroke-width="1.5"/>
+    <polygon points="780,158 773,154.5 773,161.5" fill="#0F766E"/>
+
+    <!-- Node B3 (Validated Output) -->
+    <rect x="780" y="132" width="94" height="52" rx="5" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
+    <text x="827" y="154" text-anchor="middle" font-size="13" font-weight="600" fill="#115E59">输出结果</text>
+    <text x="827" y="172" text-anchor="middle" font-size="11" fill="#0F766E">延迟 -38%</text>
+
+    <!-- Feedback Control Arrow (Dashed Orthogonal) -->
+    <polyline points="689,194 689,224 548,224 548,184" fill="none" stroke="#64748B" stroke-width="1.25" stroke-dasharray="4 3"/>
+    <polygon points="548,184 544.5,191 551.5,191" fill="#64748B"/>
+    <rect x="576" y="213" width="88" height="20" rx="3" fill="#FFFFFF"/>
+    <text x="620" y="227" text-anchor="middle" font-size="11" fill="#475569">背压反馈信号</text>
+
+    <!-- Panel (b) Quantitative Footnote -->
+    <text x="685" y="256" text-anchor="middle" font-size="12" font-weight="600" fill="#0F766E">端到端延迟：68 ms（净省 42 ms）</text>
+  </g>
+</svg>

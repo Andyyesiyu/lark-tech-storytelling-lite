@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 478" width="920" height="478" font-family="Noto Sans SC, -apple-system, BlinkMacSystemFont, sans-serif">
+  <!-- Pure White Canvas -->
+  <rect x="0" y="0" width="920" height="478" fill="#FFFFFF"/>
+
+  <!-- Row 1: Conclusion Title -->
+  <text x="28" y="32" font-size="16" font-weight="600" fill="#0F172A">幂等键让超时重试直接命中已落盘结果，避免 Worker 重复执行</text>
+
+  <!-- Row 2: Dedicated Legend Bar -->
+  <g transform="translate(28, 46)">
+    <line x1="0" y1="6" x2="22" y2="6" stroke="#1E293B" stroke-width="1.5"/>
+    <polygon points="22,6 16,3 16,9" fill="#1E293B"/>
+    <text x="28" y="10" font-size="12" fill="#475569">同步/异步调用</text>
+
+    <line x1="126" y1="6" x2="148" y2="6" stroke="#64748B" stroke-width="1.35" stroke-dasharray="4 3"/>
+    <polygon points="148,6 142,3 142,9" fill="#64748B"/>
+    <text x="154" y="10" font-size="12" fill="#475569">返回响应</text>
+
+    <rect x="224" y="0" width="12" height="12" rx="2" fill="#FFFDF7" stroke="#B45309" stroke-width="1.25" stroke-dasharray="3 2"/>
+    <text x="242" y="10" font-size="12" fill="#475569">超时重试阶段</text>
+
+    <line x1="336" y1="6" x2="358" y2="6" stroke="#0F766E" stroke-width="1.5"/>
+    <polygon points="358,6 352,3 352,9" fill="#0F766E"/>
+    <text x="364" y="10" font-size="12" fill="#115E59">幂等命中短路路径</text>
+  </g>
+
+  <line x1="28" y1="70" x2="892" y2="70" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left Time Axis Indicator -->
+  <line x1="38" y1="136" x2="38" y2="450" stroke="#94A3B8" stroke-width="1.25"/>
+  <polygon points="38,454 34.5,446 41.5,446" fill="#94A3B8"/>
+  <text x="38" y="128" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748B">时间 t</text>
+
+  <!-- Lifelines (Vertical Dashed) -->
+  <g stroke="#CBD5E1" stroke-width="1.25" stroke-dasharray="4 3">
+    <line x1="144" y1="124" x2="144" y2="456"/>
+    <line x1="374" y1="124" x2="374" y2="456"/>
+    <line x1="604" y1="124" x2="604" y2="456"/>
+    <line x1="824" y1="124" x2="824" y2="456"/>
+  </g>
+
+  <!-- Participant Boxes -->
+  <g>
+    <rect x="86" y="86" width="116" height="38" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.35"/>
+    <text x="144" y="110" text-anchor="middle" font-size="13" font-weight="600" fill="#1D4ED8">客户端 Client</text>
+
+    <rect x="308" y="86" width="132" height="38" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1.35"/>
+    <text x="374" y="110" text-anchor="middle" font-size="13" font-weight="600" fill="#1E293B">接入网关 Gateway</text>
+
+    <rect x="542" y="86" width="124" height="38" rx="5" fill="#F8FAFC" stroke="#475569" stroke-width="1.35"/>
+    <text x="604" y="110" text-anchor="middle" font-size="13" font-weight="600" fill="#1E293B">执行节点 Worker</text>
+
+    <rect x="758" y="86" width="132" height="38" rx="5" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.35"/>
+    <text x="824" y="110" text-anchor="middle" font-size="13" font-weight="600" fill="#115E59">状态存储 Store</text>
+  </g>
+
+  <!-- Phase 2 Frame: Retry Window -->
+  <rect x="70" y="294" width="822" height="156" rx="6" fill="#FFFDF7" stroke="#B45309" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <rect x="70" y="294" width="272" height="24" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.1"/>
+  <text x="82" y="310" font-size="11.5" font-weight="600" fill="#92400E">opt 客户端超时重试（复用 key=K1）</text>
+
+  <!-- Subtle Lifelines inside opt frame -->
+  <g stroke="#E2E8F0" stroke-width="1.1" stroke-dasharray="4 3">
+    <line x1="144" y1="322" x2="144" y2="450"/>
+    <line x1="374" y1="322" x2="374" y2="450"/>
+    <line x1="604" y1="322" x2="604" y2="450"/>
+    <line x1="824" y1="322" x2="824" y2="450"/>
+  </g>
+
+  <!-- Phase 1 Activations -->
+  <rect x="369" y="152" width="10" height="114" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+  <rect x="599" y="182" width="10" height="68" rx="2" fill="#F8FAFC" stroke="#475569" stroke-width="1.1"/>
+  <rect x="819" y="212" width="10" height="32" rx="2" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.1"/>
+
+  <!-- Phase 2 Activations -->
+  <rect x="369" y="352" width="10" height="80" rx="2" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.1"/>
+  <rect x="819" y="380" width="10" height="30" rx="2" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.1"/>
+
+  <!-- Phase 1 Messages -->
+  <line x1="144" y1="154" x2="368" y2="154" stroke="#2563EB" stroke-width="1.5"/>
+  <polygon points="368,154 360,150.5 360,157.5" fill="#2563EB"/>
+  <text x="256" y="146" text-anchor="middle" font-size="12" font-weight="600" fill="#1D4ED8">1. Submit(req, key=K1)</text>
+
+  <line x1="379" y1="184" x2="598" y2="184" stroke="#1E293B" stroke-width="1.4"/>
+  <polygon points="598,184 590,180.5 590,187.5" fill="#1E293B"/>
+  <text x="488" y="176" text-anchor="middle" font-size="12" fill="#1E293B">2. Dispatch(task, key=K1)</text>
+
+  <line x1="609" y1="214" x2="818" y2="214" stroke="#1E293B" stroke-width="1.4"/>
+  <polygon points="818,214 810,210.5 810,217.5" fill="#1E293B"/>
+  <text x="714" y="206" text-anchor="middle" font-size="12" fill="#1E293B">3. CommitOnce(K1, result)</text>
+
+  <line x1="818" y1="242" x2="610" y2="242" stroke="#64748B" stroke-width="1.35" stroke-dasharray="4 3"/>
+  <polygon points="610,242 618,238.5 618,245.5" fill="#64748B"/>
+  <text x="714" y="235" text-anchor="middle" font-size="11.5" fill="#475569">4. OK（结果已落盘）</text>
+
+  <!-- Lost Response / Client Timeout -->
+  <line x1="368" y1="266" x2="214" y2="266" stroke="#B91C1C" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="205" y1="260" x2="217" y2="272" stroke="#B91C1C" stroke-width="1.8"/>
+  <line x1="217" y1="260" x2="205" y2="272" stroke="#B91C1C" stroke-width="1.8"/>
+  <text x="292" y="258" text-anchor="middle" font-size="11.5" font-weight="600" fill="#991B1B">回包超时 / 网络中断</text>
+
+  <!-- Phase 2 Messages -->
+  <line x1="144" y1="354" x2="368" y2="354" stroke="#B45309" stroke-width="1.5"/>
+  <polygon points="368,354 360,350.5 360,357.5" fill="#B45309"/>
+  <text x="256" y="346" text-anchor="middle" font-size="12" font-weight="600" fill="#92400E">5. Retry Submit(req, key=K1)</text>
+
+  <line x1="379" y1="382" x2="818" y2="382" stroke="#0F766E" stroke-width="1.5"/>
+  <polygon points="818,382 810,378.5 810,385.5" fill="#0F766E"/>
+  <rect x="424" y="364" width="136" height="18" rx="3" fill="#FFFDF7"/>
+  <text x="492" y="376" text-anchor="middle" font-size="12" font-weight="600" fill="#115E59">6. Lookup(key=K1)</text>
+
+  <line x1="818" y1="408" x2="380" y2="408" stroke="#0F766E" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <polygon points="380,408 388,404.5 388,411.5" fill="#0F766E"/>
+  <rect x="494" y="390" width="232" height="18" rx="3" fill="#FFFDF7"/>
+  <text x="610" y="403" text-anchor="middle" font-size="11.5" font-weight="600" fill="#115E59">7. Hit: 返回已存结果（跳过 Worker）</text>
+
+  <line x1="368" y1="432" x2="145" y2="432" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polygon points="145,432 153,428.5 153,435.5" fill="#0F766E"/>
+  <text x="256" y="424" text-anchor="middle" font-size="12" font-weight="600" fill="#115E59">8. 200 OK（幂等返回）</text>
+</svg>

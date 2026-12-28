@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 404" width="920" height="404" font-family="Noto Sans SC, -apple-system, BlinkMacSystemFont, sans-serif">
+  <!-- Pure White Canvas -->
+  <rect x="0" y="0" width="920" height="404" fill="#FFFFFF"/>
+
+  <!-- Row 1: Conclusion Title -->
+  <text x="28" y="32" font-size="16" font-weight="600" fill="#0F172A">分块 Prefill 与通信重叠将单步推理耗时压缩 38%（v1.1 对比 v1.4）</text>
+
+  <!-- Row 2: Dedicated Legend Bar (prevents title/legend collision) -->
+  <g transform="translate(28, 46)">
+    <rect x="0" y="0" width="12" height="12" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.25"/>
+    <text x="18" y="10" font-size="12" fill="#475569">Prefill 计算</text>
+
+    <rect x="108" y="0" width="12" height="12" rx="2" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.25"/>
+    <text x="126" y="10" font-size="12" fill="#475569">Decode / 合并</text>
+
+    <rect x="232" y="0" width="12" height="12" rx="2" fill="#F8FAFC" stroke="#475569" stroke-width="1.25"/>
+    <text x="250" y="10" font-size="12" fill="#475569">AllReduce 通信</text>
+
+    <rect x="364" y="0" width="12" height="12" rx="2" fill="#FFFBEB" stroke="#B45309" stroke-width="1.25" stroke-dasharray="3 2"/>
+    <text x="382" y="10" font-size="12" fill="#475569">空闲气泡（Bubble）</text>
+  </g>
+
+  <line x1="28" y1="70" x2="892" y2="70" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Shared Time Grid Lines: 0 ms at x=140, 120 ms at x=860 (6 px per ms) -->
+  <g stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="140" y1="86" x2="140" y2="358"/>
+    <line x1="260" y1="86" x2="260" y2="358"/>
+    <line x1="380" y1="86" x2="380" y2="358"/>
+    <line x1="500" y1="86" x2="500" y2="358"/>
+    <line x1="620" y1="86" x2="620" y2="358"/>
+    <line x1="740" y1="86" x2="740" y2="358"/>
+    <line x1="860" y1="86" x2="860" y2="358"/>
+  </g>
+
+  <!-- Panel (a): v1.1 Baseline -->
+  <text x="28" y="102" font-size="13" font-weight="600" fill="#334155">(a) v1.1 基线：长序列独占算力，通信与计算串行</text>
+
+  <!-- Track Labels (a) -->
+  <text x="128" y="138" text-anchor="end" font-size="12" fill="#475569">计算流 Compute</text>
+  <text x="128" y="180" text-anchor="end" font-size="12" fill="#475569">通信流 Comm</text>
+
+  <!-- Compute Track (a): Total 110 ms -> x=140 to x=800 -->
+  <rect x="140" y="118" width="252" height="32" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.35"/>
+  <text x="266" y="138" text-anchor="middle" font-size="12" font-weight="600" fill="#1D4ED8">整段 Prefill (42 ms)</text>
+
+  <rect x="394" y="118" width="116" height="32" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <text x="452" y="138" text-anchor="middle" font-size="12" fill="#92400E">等待通信 (20 ms)</text>
+
+  <rect x="512" y="118" width="180" height="32" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.35"/>
+  <text x="602" y="138" text-anchor="middle" font-size="12" font-weight="600" fill="#115E59">Decode Batch (30 ms)</text>
+
+  <rect x="694" y="118" width="106" height="32" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <text x="747" y="138" text-anchor="middle" font-size="12" fill="#92400E">尾同步 (18 ms)</text>
+
+  <!-- Comm Track (a) -->
+  <rect x="392" y="160" width="120" height="28" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="1.25"/>
+  <text x="452" y="178" text-anchor="middle" font-size="11.5" fill="#334155">AllReduce #1</text>
+
+  <rect x="692" y="160" width="108" height="28" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="1.25"/>
+  <text x="746" y="178" text-anchor="middle" font-size="11.5" fill="#334155">AllReduce #2</text>
+
+  <!-- Divider between (a) and (b) -->
+  <line x1="28" y1="208" x2="892" y2="208" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Panel (b): v1.4 Optimized -->
+  <text x="28" y="232" font-size="13" font-weight="600" fill="#0F172A">(b) v1.4 优化后：Chunked Prefill 切块插空，双流掩盖通信开销</text>
+
+  <!-- Track Labels (b) -->
+  <text x="128" y="266" text-anchor="end" font-size="12" fill="#475569">计算流 Compute</text>
+  <text x="128" y="308" text-anchor="end" font-size="12" fill="#475569">通信流 Comm</text>
+
+  <!-- Compute Track (b): Total 68 ms -> x=140 to x=548 -->
+  <rect x="140" y="246" width="126" height="32" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.35"/>
+  <text x="203" y="266" text-anchor="middle" font-size="12" font-weight="600" fill="#1D4ED8">Prefill 块 1</text>
+
+  <rect x="268" y="246" width="88" height="32" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.35"/>
+  <text x="312" y="266" text-anchor="middle" font-size="12" font-weight="600" fill="#115E59">Decode 1</text>
+
+  <rect x="358" y="246" width="112" height="32" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.35"/>
+  <text x="414" y="266" text-anchor="middle" font-size="12" font-weight="600" fill="#1D4ED8">Prefill 块 2</text>
+
+  <rect x="472" y="246" width="76" height="32" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.35"/>
+  <text x="510" y="266" text-anchor="middle" font-size="12" font-weight="600" fill="#115E59">Decode 2</text>
+
+  <!-- Comm Track (b): Overlapped -->
+  <rect x="268" y="288" width="108" height="28" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="1.25"/>
+  <text x="322" y="306" text-anchor="middle" font-size="11.5" fill="#334155">异步 AllReduce #1</text>
+
+  <rect x="444" y="288" width="104" height="28" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="1.25"/>
+  <text x="496" y="306" text-anchor="middle" font-size="11.5" fill="#334155">异步 AllReduce #2</text>
+
+  <!-- Alignment Vertical Lines & Delta-T Measurement Bracket -->
+  <line x1="548" y1="240" x2="548" y2="338" stroke="#0F766E" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="800" y1="112" x2="800" y2="338" stroke="#94A3B8" stroke-width="1.25" stroke-dasharray="4 3"/>
+
+  <!-- Saved Latency Highlight Region -->
+  <rect x="550" y="246" width="248" height="70" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <line x1="564" y1="281" x2="786" y2="281" stroke="#0F766E" stroke-width="1.5"/>
+  <polygon points="564,281 572,277 572,285" fill="#0F766E"/>
+  <polygon points="786,281 778,277 778,285" fill="#0F766E"/>
+  <rect x="604" y="266" width="140" height="30" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1"/>
+  <text x="674" y="285" text-anchor="middle" font-size="12.5" font-weight="600" fill="#115E59">ΔT = -42 ms (-38%)</text>
+
+  <!-- Shared Horizontal Time Axis -->
+  <line x1="140" y1="358" x2="872" y2="358" stroke="#334155" stroke-width="1.4"/>
+  <polygon points="876,358 868,354.5 868,361.5" fill="#334155"/>
+
+  <!-- Axis Ticks & Labels -->
+  <g font-size="11.5" fill="#475569" text-anchor="middle" font-family="SFMono-Regular, Menlo, Noto Sans SC, monospace">
+    <line x1="140" y1="358" x2="140" y2="364" stroke="#334155" stroke-width="1.25"/>
+    <text x="140" y="380">0 ms</text>
+
+    <line x1="260" y1="358" x2="260" y2="364" stroke="#334155" stroke-width="1.25"/>
+    <text x="260" y="380">20 ms</text>
+
+    <line x1="380" y1="358" x2="380" y2="364" stroke="#334155" stroke-width="1.25"/>
+    <text x="380" y="380">40 ms</text>
+
+    <line x1="500" y1="358" x2="500" y2="364" stroke="#334155" stroke-width="1.25"/>
+    <text x="500" y="380">60 ms</text>
+
+    <line x1="620" y1="358" x2="620" y2="364" stroke="#334155" stroke-width="1.25"/>
+    <text x="620" y="380">80 ms</text>
+
+    <line x1="740" y1="358" x2="740" y2="364" stroke="#334155" stroke-width="1.25"/>
+    <text x="740" y="380">100 ms</text>
+
+    <line x1="860" y1="358" x2="860" y2="364" stroke="#334155" stroke-width="1.25"/>
+    <text x="860" y="380">120 ms</text>
+  </g>
+</svg>
